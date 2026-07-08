@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Senha Futurista</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="stars"></div>
+    
+    <div class="container">
+        <div class="header">
+            <h1>🔐 NEXUS PASSWORD</h1>
+            <p class="subtitle">Gerador de Senhas Futurista</p>
+        </div>
+
+        <div class="scanner">
+            <div class="scan-line"></div>
+        </div>
+
+        <div class="password-display">
+            <div class="password-content">
+                <input type="text" id="passwordInput" readonly placeholder="Sua senha aqui...">
+                <button class="copy-btn" onclick="copyPassword()" title="Copiar">
+                    <span class="copy-icon">📋</span>
+                </button>
+            </div>
+            <div class="password-strength">
+                <div class="strength-bar">
+                    <div class="strength-fill" id="strengthFill"></div>
+                </div>
+                <span class="strength-text" id="strengthText">—</span>
+            </div>
+        </div>
+
+        <div class="settings-panel">
+            <div class="setting-group">
+                <label class="setting-label">
+                    <input type="checkbox" id="uppercase" checked onchange="generatePassword()">
+                    <span class="checkmark"></span>
+                    Letras Maiúsculas (A-Z)
+                </label>
+            </div>
+
+            <div class="setting-group">
+                <label class="setting-label">
+                    <input type="checkbox" id="lowercase" checked onchange="generatePassword()">
+                    <span class="checkmark"></span>
+                    Letras Minúsculas (a-z)
+                </label>
+            </div>
+
+            <div class="setting-group">
+                <label class="setting-label">
+                    <input type="checkbox" id="numbers" checked onchange="generatePassword()">
+                    <span class="checkmark"></span>
+                    Números (0-9)
+                </label>
+            </div>
+
+            <div class="setting-group">
+                <label class="setting-label">
+                    <input type="checkbox" id="symbols" onchange="generatePassword()">
+                    <span class="checkmark"></span>
+                    Símbolos (!@#$%^&*)
+                </label>
+            </div>
+
+            <div class="length-control">
+                <label for="length">Comprimento da Senha:</label>
+                <div class="length-input-group">
+                    <button class="btn-decrease" onclick="decreaseLength()">−</button>
+                    <input type="number" id="length" min="4" max="64" value="16" onchange="generatePassword()">
+                    <button class="btn-increase" onclick="increaseLength()">+</button>
+                </div>
+                <div class="length-display" id="lengthDisplay">16 caracteres</div>
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            <button class="btn-generate" onclick="generatePassword()">
+                <span class="btn-icon">⚡</span>
+                Gerar Senha
+            </button>
+            <button class="btn-refresh" onclick="regeneratePassword()">
+                <span class="btn-icon">🔄</span>
+                Regenerar
+            </button>
+        </div>
+
+        <div class="history-section">
+            <h3>📜 Histórico</h3>
+            <div class="history-list" id="historyList">
+                <p class="empty-history">Nenhuma senha gerada ainda...</p>
+            </div>
+            <button class="btn-clear-history" onclick="clearHistory()">Limpar Histórico</button>
+        </div>
+    </div>
+
+    <div class="notification" id="notification"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
